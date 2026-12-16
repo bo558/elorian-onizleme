@@ -681,3 +681,6 @@ main :is(.yb,.elf,.gln,.eg,.hk,.shots,.film) img:not(.hp){mix-blend-mode:normal!
 
 /* tasarım imzası */
 footer.site .fz-by{display:inline-flex;align-items:center;gap:8px;color:var(--mute);min-height:32px}footer.site .fz-by img{width:90px;height:auto}footer.site .fz-by:hover{text-decoration:none}footer.site .fz-by:hover img{opacity:.75}
+
+/* sabit hediye düğmesi footer alt satırını örtmesin */
+@media(min-width:761px){footer.site{padding-bottom:84px}}
