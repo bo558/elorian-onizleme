@@ -16,9 +16,9 @@ E.COLS=[
  {k:'floral-whispers',n:'Floral Whispers',l:'Çiçekli dantel ve işlemeler.'},
  {k:'satin-serenity',n:'Satin Serenity',l:'Saten bodysuit, takım ve gece elbisesi.'},
  {k:'petite-poison',n:'Petite Poison',l:'Babydoll ve renkli dantel takımlar.'},
- {k:'prive',n:'Privé',l:'Yalnızca talep üzerine üretilir.'},
+ {k:'prive',n:'Privé',l:'Seçili tasarımlardan oluşan koleksiyon.'},
  {k:'save-the-date',n:'Save The Date',l:'Çapraz askılı saten takımlar.'}];
-E.TYPEGROUPS={takimlar:{n:'Takımlar',types:['sutyen','bustiyer','jartiyer','bralet','cupless','korse']},bodysuit:{n:'Bodysuit',types:['bodysuit']},'babydoll-elbise':{n:'Babydoll & Elbise',types:['babydoll','elbise','sabahlik','evgiyimi']},aksesuar:{n:'Aksesuar',types:['aksesuar']}};
+E.TYPEGROUPS={takimlar:{n:'Takımlar',types:['sutyen','bustiyer','jartiyer','bralet','cupless','korse']},bodysuit:{n:'Bodysuit',types:['bodysuit']},'babydoll-elbise':{n:'Ev Giyim',types:['babydoll','elbise','sabahlik','evgiyimi']},aksesuar:{n:'Aksesuar',types:['aksesuar']}};
 E.TYPENAME={sutyen:'Sütyen takımları',bustiyer:'Büstiyer takımları',jartiyer:'Jartiyer takımları',bralet:'Bralet takımları',cupless:'Cupless takımlar',korse:'Korse takımları',bodysuit:'Bodysuit',babydoll:'Babydoll',elbise:'Elbise & gecelik',sabahlik:'Sabahlık',evgiyimi:'Pijama',aksesuar:'Aksesuar'};
 E.SIZE={S:[86,90,66,70,90,94],M:[90,94,70,74,94,98],L:[94,100,74,80,98,104],XL:[100,106,80,86,104,110]};
 E.CUP=[['A',7.5,10],['B',10,12.5],['C',12.5,15],['D',15,17.5],['E',17.5,20],['F',20,22.5],['G',22.5,25]];
@@ -82,7 +82,7 @@ E.listing=key=>{let items=E.cat.slice(),title='Tüm koleksiyon',desc='Elorian’
  if(key==='tum'){}
  else if(key==='yeni'){items=items.filter(p=>p.nw);title='Yeni gelenler';desc='Son koleksiyondan parçalar.'}
  else if(key==='cok-satanlar'){items=items.filter(p=>p.best);title='Çok satanlar';desc='Mağazanın çok satan parçaları.'}
- else if(key==='gelin'){items=items.filter(p=>p.br);title='Gelin';desc='Beyaz, fildişi ve özel gün parçaları.'}
+ else if(key==='gelin'){items=items.filter(p=>p.br);title='Gelin Seçkisi';desc='Beyaz, fildişi ve özel gün parçaları.'}
  else if(key==='tekrar-stokta'){items=items.filter(p=>p.back);title='Tekrar stokta';desc='Yeniden stoğa giren tasarımlar.'}
  else if(tg){items=items.filter(p=>tg.types.includes(p.ty));title=tg.n;desc=({takimlar:'Sütyen, büstiyer, jartiyer, bralet, cupless ve korse takımları.',bodysuit:'Dantel, tül ve saten bodysuit’ler.','babydoll-elbise':'Babydoll, gece elbisesi, sabahlık ve pijama.',aksesuar:'Çorap, bacak aksesuarı, saklama kesesi ve tamamlayıcı parçalar.'})[key];if(tg.types.length>1)pills=tg.types.map(t=>({k:t,n:E.TYPENAME[t]}))}
  else if(E.TYPENAME[key]){items=items.filter(p=>p.ty===key);title=E.TYPENAME[key];desc=''}

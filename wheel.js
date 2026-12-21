@@ -21,11 +21,11 @@ const label=g=>g.t==='s'?'Ücretsiz kargo':g.l+' indirim';
 const view=()=>{const st=rd();
  root.querySelector('.wh-body').innerHTML=st.code?result(st):form();
  if(st.code)root.classList.add('done');else root.classList.remove('done')};
-const form=()=>`<h2 id="wh-h">Size özel bir hediye</h2><p class="wh-p">E-posta adresinizi yazın, çarkı çevirin; ilk siparişinizde kullanabileceğiniz bir kod kazanın.</p>
+const form=()=>`<h2 id="wh-h">Size özel bir hediye</h2><p class="wh-p">E-posta adresinizi yazın, çarkı çevirin; nasıl göründüğünü deneyin.</p>
  <form class="wh-f" novalidate><label for="wh-m">E-posta</label><input id="wh-m" type="email" autocomplete="email" inputmode="email" placeholder="ornek@eposta.com" required><p class="wh-err" role="alert" aria-live="assertive"></p><button class="btn" type="submit">Çarkı çevir</button></form>
  <button class="wh-no" type="button" data-wh="close">Hayır, teşekkürler</button>
- <p class="wh-sm">Oranlar örnektir. Bu önizlemede e-posta adresiniz kaydedilmez.</p>`;
-const result=st=>`<h2 id="wh-h">${st.prize} kazandınız</h2><p class="wh-p">Bu kodu ödeme sırasında kullanabilirsiniz.</p>
+ <p class="wh-sm">Oranlar ve kod örnektir; marka tarafından onaylanmış bir kampanya değildir. Bu önizlemede e-posta adresiniz kaydedilmez.</p>`;
+const result=st=>`<h2 id="wh-h">Örnek ödül: ${st.prize}</h2><p class="wh-p">Bu bir tasarım önizlemesidir. Kod gerçek bir indirim tanımlamaz ve ödemede geçerli değildir.</p>
  <div class="wh-code"><output id="wh-c">${st.code}</output><button class="btn ghost" type="button" data-wh="copy">Kopyala</button></div><p class="wh-ok" role="status" aria-live="polite"></p>
  <button class="btn" type="button" data-wh="close">Alışverişe devam et</button>
  <p class="wh-sm">Oranlar örnektir. <button type="button" class="wh-re" data-wh="reset">Yeniden dene</button></p>`;

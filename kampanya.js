@@ -12,7 +12,7 @@ const K=E.KAMPANYA={
  dugme:'Yılbaşı seçkisi',
  listeMetni:'Bu yılın yılbaşı çekimindeki parçalar.',
  listeRengi:'Kırmızı',
- not:'Parçaların çoğu sipariş üzerine hazırlandığı için teslimat yılbaşından sonraya kalabilir. Tahmini tarih her ürün sayfasında yazar.',
+ not:'Tahmini teslim tarihi her ürün sayfasında yazar. Yılbaşından önce teslim almak istiyorsanız tarihi kontrol edin.',
  /* görsel -> paylaşım açıklamasında adı geçen ürün. İlk görsel büyük gösterilir;
     ürün sayfasında ilk beş öğe, ana sayfada tamamı yer alır. */
  ogeler:[

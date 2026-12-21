@@ -35,7 +35,7 @@ E.tape=(id='t')=>{const {min,max}=E.TAPE,span=max-min;const lab=[];for(let v=min
  <div class="tres" data-tres aria-live="polite">${E.tapeRes(null)}</div></form>`};
 E.tapeRes=r=>{if(!r)return`<p>Ölçünüzü yazın ya da şeridi kaydırın. Beden, Elorian beden tablosundaki göğüs aralığına göre bulunur.</p>`;if(!r.size)return`<p class="big"><b>Tablo dışı</b></p><p>${r.note} <a href="#sayfa-iletisim">Bize yazın</a>.</p>`;
  const n=E.cat.filter(p=>p.tpl!=='acc'&&p.c.some(c=>c.z[r.size])).length;
- return`<p class="big"><b>${r.size}</b>${r.cup?` <span>${r.cup} kap</span>`:''}</p><p>${[r.note,r.wn].filter(Boolean).join(' ')||'Göğüs ölçünüz bu bedenin aralığında.'}</p><button type="button" class="lnk" data-act="sizeShop" data-s="${r.size}">${r.size} bedende stokta ${n} tasarımı gör</button>`};
+ return`<p class="big"><b>${E.szl(r.size)}</b>${r.cup?` <span>${r.cup} kap</span>`:''}</p><p>${[r.note,r.wn].filter(Boolean).join(' ')||'Göğüs ölçünüz bu bedenin aralığında.'}</p><button type="button" class="lnk" data-act="sizeShop" data-s="${r.size}">${E.szl(r.size)} bedende stokta ${n} tasarımı gör</button>`};
 E.tapeSet=(root,bust,under)=>{const {min,max}=E.TAPE;const mk=$('[data-mk]',root),tr=$('[data-tr]',root),res=$('[data-tres]',root);
  if(!bust){mk.style.opacity=0;res.innerHTML=E.tapeRes(null);$$('.tb',root).forEach(b=>b.classList.remove('on'));return}
  const v=Math.min(max,Math.max(min,bust));mk.style.opacity=1;mk.style.left=((v-min)/(max-min)*100)+'%';tr.value=v;
@@ -77,7 +77,7 @@ E.footer=()=>{const L=(h,t,x='')=>'<li><a href="'+h+'"'+x+'>'+t+'</a></li>';
  +'<div><p class="fz-h">Kurumsal</p><ul>'+L('#sayfa-hikayemiz','Hikâyemiz')+L('#sayfa-atolye','Atölye')+L('#sayfa-sss','Sık sorulan sorular')+L('#sayfa-bakim-rehberi','Bakım rehberi')+'</ul></div>'
  +'<div><p class="fz-h">İletişim</p><ul>'+L('mailto:info@eloriancouturelingerie.com','info@eloriancouturelingerie.com')+L('tel:+905321613940','+90 532 161 39 40')+'<li class="fz-ad">Fenerbahçe Mah. İğrip Sk., Kadıköy, İstanbul</li>'+L('#sayfa-iletisim','İletişim formu ve showroom')+'</ul></div>'
  +'</div></div>'
- +'<div class="fz-b"><span class="fz-soc"><a href="https://www.instagram.com/eloriancouturelingerie/" rel="noopener" target="_blank" aria-label="Instagram">Instagram</a></span><span>© 2026 Elorian Couture Lingerie</span>'+''+'<a class="fz-by" href="https://cogros.com/" target="_blank" rel="noopener">Design by <img src="m/cogros.png" alt="Cogros" width="90" height="12"></a></div></div>'};
+ +'<div class="fz-b"><span class="fz-soc"><a href="https://www.instagram.com/eloriancouturelingerie/" rel="noopener" target="_blank" aria-label="Instagram">Instagram</a></span><span>© 2026 Elorian Couture Lingerie</span>'+E.draft('Hukuki metinler marka ve hukuk onayıyla eklenecek')+'<a class="fz-by" href="https://cogros.com/" target="_blank" rel="noopener">Design by <img src="m/cogros.png" alt="Cogros" width="90" height="12"></a></div></div>'};
 
 /* ---------- ana sayfa ---------- */
 E.home=()=>{
@@ -91,15 +91,15 @@ E.home=()=>{
   <button class="pause" data-act="pauseHero" aria-label="Videoyu duraklat"></button></div>
   <h1 class="vh">Elorian Couture Lingerie</h1>
  </section>
- ${''}
+ ${E.note('Hero: Shopify “Video hero” bölümü. Başlık ve düğmeler tema ayarlarından düzenlenir.')}
 
  <section class="sec w nws"><div class="wrap nwrap"><div class="sh"><h2>Yeni gelenler</h2><a class="lnk" href="#liste-yeni">Tümü (${cnt(p=>p.nw)})</a></div>
   <div class="newgrid">${nw.map((p,i)=>E.card(p,{big:i===0,eager:i<2})).join('')}</div></div></section>
 
  <section class="sec idx"><div class="wrap"><h2>Koleksiyonlar</h2><div class="ix"><ul class="ixl">${E.COLS.map(c=>`<li><a href="#liste-${c.k}" data-pv="${colImg(c.k)}"><span class="ixn">${c.n}</span><span class="ixd">${esc(c.l)}</span><span class="ixc">${cnt(p=>p.col.includes(c.k))} tasarım</span><img class="ixt" src="${colImg(c.k)}" alt="" loading="lazy"></a></li>`).join('')}</ul><div class="ixp" aria-hidden="true"><img id="ixImg" src="${colImg(E.COLS[0].k)}" alt=""></div></div>
-  ${''}</div></section>
+  ${E.note('Koleksiyon görselleri 600 px kaynaktan geliyor; büyük ekranda yeni çekim gerekir.')}</div></section>
 
  <section class="sec w"><div class="wrap"><div class="sh"><h2>Çok satanlar</h2><a class="lnk" href="#liste-cok-satanlar">Tümü (${cnt(p=>p.best)})</a></div>
   <ol class="sheet">${best.map(p=>`<li><a class="sr1" href="#urun-${p.id}"><img src="${p.c[0].i[0]}" alt="" loading="lazy"><span class="sn"><b>${esc(p.n)}</b><small>${esc(p.tl)}</small></span><span class="sd">${E.dots(p)}</span><span class="spr">${TL(p.p)}</span></a></li>`).join('')}</ol>
-  ${''}</div></section>`};
+  ${E.note('Koleksiyon: mevcut “Best Seller” etiketi. Gerçek satış verisiyle doğrulanmalıdır.')}</div></section>`};
 })();

@@ -684,3 +684,102 @@ footer.site .fz-by{display:inline-flex;align-items:center;gap:8px;color:var(--mu
 
 /* sabit hediye düğmesi footer alt satırını örtmesin */
 @media(min-width:761px){footer.site{padding-bottom:84px}}
+
+/* ===== Revizyon (Aralık 2026) ===== */
+/* menü: yedi başlık tek satıra sığar */
+@media(min-width:1001px){.nav{gap:clamp(14px,1.7vw,26px)}.nav>*>a,.nav>*>button,.nav-i>a,.nav-i>button{font-size:clamp(11px,.95vw,12.5px);letter-spacing:.07em;white-space:nowrap}.hbar{gap:clamp(14px,2vw,28px)}}
+.tsz button b{font-size:15px;white-space:nowrap}
+@media(max-width:420px){.tsz button b{font-size:13px;letter-spacing:-.01em}.tsz button small{font-size:10px}}
+.mini button{min-width:56px;padding:0 6px}#cartD .mini button{min-width:52px;width:auto;padding:0 6px}
+
+/* ürün açıklaması: ürün adı ve fiyatın altında doğrudan okunur */
+.buy .lead{font:400 15.5px/1.6 var(--ft);color:var(--ink);max-width:56ch;margin:0 0 18px}
+@media(max-width:700px){.buy .lead{font-size:14.5px;line-height:1.55;margin-bottom:14px}}
+
+/* kampanya şeridi */
+.kmp{background:#fff;padding:clamp(18px,2.4vw,34px) 0}
+.kmp .wrap{max-width:1180px}
+.kmp-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kmp-l li{display:flex;align-items:center;gap:clamp(14px,2vw,26px);padding:clamp(16px,2vw,26px) clamp(14px,2.4vw,36px)}
+.kmp-l li+li{border-left:1px solid var(--line)}
+.kmp-i{flex:0 0 auto;display:block;width:clamp(76px,8vw,112px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--paper)}
+.kmp-i img{width:100%;height:100%;object-fit:cover}
+.kmp-t{display:grid;gap:3px;min-width:0}
+.kmp-t span{font:500 11.5px/1.3 var(--ft);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.kmp-t strong{font:var(--fdw) clamp(24px,2.4vw,34px)/1.1 var(--fd);color:var(--ink)}
+.kmp-a{justify-self:start;margin-top:4px;font:500 14px var(--ft);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding:2px 0}
+.kmp-a:hover{color:var(--rose);border-color:var(--rose)}
+.kmp-n{margin:10px 0 0;font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:700px){.kmp .wrap{padding:0}.kmp-l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-left:0;border-right:0}.kmp-l::-webkit-scrollbar{display:none}.kmp-l li{flex:0 0 82%;scroll-snap-align:start;padding:16px 18px}.kmp-n{padding:0 var(--pad)}}
+
+/* koleksiyonlar: yatay editoryal kaydırma */
+.kol{background:#fff;padding:clamp(40px,5vw,80px) 0 clamp(28px,3vw,48px);overflow:hidden}
+.kol .sh{margin-bottom:clamp(18px,2vw,28px)}
+.kol-t{--kw:clamp(150px,21vw,300px);--lead:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));list-style:none;margin:0;padding:0 var(--pad) 8px var(--lead);display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--lead);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.kol-t::-webkit-scrollbar{display:none}
+.kol-t.auto,.kol-t.drag{scroll-snap-type:none}.kol-t.drag{cursor:grabbing;user-select:none}
+.kol-t li{flex:0 0 var(--kw);scroll-snap-align:start}
+.kol-t a{display:block;text-decoration:none;color:var(--ink)}
+.kol-t img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--paper);user-select:none;-webkit-user-drag:none}
+.kol-t span{display:block;margin-top:10px;font:500 12px/1.3 var(--ft);letter-spacing:.12em;text-transform:uppercase}
+.kol-t a:hover span,.kol-t a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.kol .rarr button:disabled{opacity:.3;cursor:default}
+@media(max-width:900px){.kol-t{--kw:clamp(150px,44vw,260px)}}
+
+/* statik bannerlar: koleksiyonların altında yan yana iki görsel */
+.bnr{background:#fff;padding:clamp(14px,2vw,28px) 0 clamp(34px,4vw,64px)}
+.bnr .wrap{max-width:1080px}
+.bnr-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1vw,14px)}
+.bnr-l a{display:block;text-decoration:none;color:var(--ink)}
+.bnr-l img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--paper)}
+.bnr-l span{display:block;margin-top:10px;font:500 12px/1.3 var(--ft);letter-spacing:.12em;text-transform:uppercase}
+.bnr-l a:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.bnr .wrap{padding:0 12px}.bnr-l span{font-size:10.5px;letter-spacing:.08em}}
+
+/* Elorian Girls: görsel altında küçük ürün adı */
+.eg-n{padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(40px,5vw,72px)}
+.eg-g{list-style:none;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,28px) clamp(6px,1vw,12px)}
+.eg-g li{min-width:0}
+.eg .egc{position:static;flex:none;margin:0}
+.egc .eg-m{display:block;position:relative;overflow:hidden;background:var(--paper)}
+.egc .eg-m>img,.egc .film video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;height:auto}
+.eg .egc figcaption{position:static;margin-top:9px;font:400 12.5px/1.45 var(--ft);color:var(--mute)}
+.eg .egc figcaption a{display:inline;padding:0;background:none;color:var(--ink);font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+.eg .egc figcaption a:hover{color:var(--rose)}
+.egc .bekle{font-style:italic}
+@media(max-width:900px){.eg-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* hediye çeki */
+.hc{position:relative;aspect-ratio:1.586;max-width:380px;width:100%;background:linear-gradient(135deg,#2b060c,#8c1d2c 78%);color:#fbeee9;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;overflow:hidden}
+.hc::after{content:"";position:absolute;inset:10px;border:1px solid rgba(251,238,233,.35);pointer-events:none}
+.hc img{height:46px;width:auto;filter:brightness(0) invert(1);opacity:.92;align-self:flex-start}
+.hc b{font:var(--fdw) 28px/1 var(--fd);align-self:flex-end}
+.hc.big{max-width:520px}.hc.big b{font-size:40px}.hc.big img{height:48px}
+.hcs{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,44px);align-items:center;margin:8px 0 36px;padding:clamp(18px,2.4vw,32px);border:1px solid var(--line)}
+.hcs h2{font-size:clamp(26px,3vw,38px);margin-bottom:8px}.hcs p{max-width:46ch;color:var(--mute);margin-bottom:12px}
+.hc-a{display:block;text-decoration:none}
+.hcp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(12px,3vw,40px) 0 clamp(40px,6vw,88px)}
+.hcp h1{font-size:clamp(36px,5vw,64px);margin-bottom:14px}
+@media(max-width:760px){.hcs,.hcp{grid-template-columns:1fr}.hc{max-width:none}}
+
+/* footer: sol kurumsal, sağ bağlantılar */
+.fz2{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,2.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.fz2-logo{display:inline-block;padding:0!important;margin-bottom:22px}.fz2-logo img{height:76px;width:auto}
+.fz2-b{margin-bottom:18px}.fz2-b ul,.fz2-c ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.fz2-b li,.fz2-c li{font-size:14.5px;overflow-wrap:anywhere}.fz-ad{color:var(--mute)}
+.fz2-r{display:grid;gap:clamp(28px,3vw,44px)}
+.fz2-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fz2-btn{background:none;border:0;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.fz2-btn:hover{text-decoration:underline}
+.fz2-n{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:clamp(20px,2.4vw,32px)}
+.fz2-n .fz-p{margin-bottom:0}
+@media(max-width:1000px){.fz2{grid-template-columns:1fr}.fz2-c{grid-template-columns:repeat(2,minmax(0,1fr))}.fz2-n{grid-template-columns:1fr}}
+@media(max-width:760px){.fz2 .fz2-r{order:0}.fz2-c{gap:22px 16px}}
+/* tasarım eleştirisi sonrası düzeltmeler */
+.kmp-t span{text-transform:none;letter-spacing:.02em;font-size:13px}
+.kmp-n{color:#4a4c48;font-size:12.5px}
+.kol-t span,.bnr-l span{font-size:12.5px}
+.bnr-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buy .lead{font-size:15px;color:#2a2b29;max-width:52ch}
+.fz2-b li.fz-ad{color:var(--ink)}
+@media(max-width:1000px){.fz2-r{order:-1}}
+@media(max-width:900px){.kol-t{--kw:clamp(150px,46vw,260px)}}
