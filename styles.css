@@ -791,3 +791,4 @@ footer.site .fz-by{display:inline-flex;align-items:center;gap:8px;color:var(--mu
 .eg .egc figcaption a{display:inline-block;padding:8px 0;min-height:24px}
 @media(max-width:760px){.eg .egc figcaption a{padding:11px 0}}
 .eg .egc figcaption{text-align:left}
+.bnr-l{grid-template-columns:repeat(2,minmax(0,1fr))}.bnr-l span{white-space:normal;overflow:visible}
