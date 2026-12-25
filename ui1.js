@@ -93,13 +93,13 @@ E.home=()=>{
  </section>
  ${E.note('Hero: Shopify “Video hero” bölümü. Başlık ve düğmeler tema ayarlarından düzenlenir.')}
 
- <section class="sec w nws"><div class="wrap nwrap"><div class="sh"><h2>Yeni gelenler</h2><a class="lnk" href="#liste-yeni">Tümü (${cnt(p=>p.nw)})</a></div>
+ <section class="sec w nws"><div class="wrap nwrap"><div class="sh"><h2>Yeni gelenler</h2><a class="lnk" href="#liste-yeni">Tümü</a></div>
   <div class="newgrid">${nw.map((p,i)=>E.card(p,{big:i===0,eager:i<2})).join('')}</div></div></section>
 
- <section class="sec idx"><div class="wrap"><h2>Koleksiyonlar</h2><div class="ix"><ul class="ixl">${E.COLS.map(c=>`<li><a href="#liste-${c.k}" data-pv="${colImg(c.k)}"><span class="ixn">${c.n}</span><span class="ixd">${esc(c.l)}</span><span class="ixc">${cnt(p=>p.col.includes(c.k))} tasarım</span><img class="ixt" src="${colImg(c.k)}" alt="" loading="lazy"></a></li>`).join('')}</ul><div class="ixp" aria-hidden="true"><img id="ixImg" src="${colImg(E.COLS[0].k)}" alt=""></div></div>
+ <section class="sec idx"><div class="wrap"><h2>Koleksiyonlar</h2><div class="ix"><ul class="ixl">${E.COLS.map(c=>`<li><a href="#liste-${c.k}" data-pv="${colImg(c.k)}"><span class="ixn">${c.n}</span><span class="ixd">${esc(c.l)}</span><img class="ixt" src="${colImg(c.k)}" alt="" loading="lazy"></a></li>`).join('')}</ul><div class="ixp" aria-hidden="true"><img id="ixImg" src="${colImg(E.COLS[0].k)}" alt=""></div></div>
   ${E.note('Koleksiyon görselleri 600 px kaynaktan geliyor; büyük ekranda yeni çekim gerekir.')}</div></section>
 
- <section class="sec w"><div class="wrap"><div class="sh"><h2>Çok satanlar</h2><a class="lnk" href="#liste-cok-satanlar">Tümü (${cnt(p=>p.best)})</a></div>
+ <section class="sec w"><div class="wrap"><div class="sh"><h2>Çok satanlar</h2><a class="lnk" href="#liste-cok-satanlar">Tümü</a></div>
   <ol class="sheet">${best.map(p=>`<li><a class="sr1" href="#urun-${p.id}"><img src="${p.c[0].i[0]}" alt="" loading="lazy"><span class="sn"><b>${esc(p.n)}</b><small>${esc(p.tl)}</small></span><span class="sd">${E.dots(p)}</span><span class="spr">${TL(p.p)}</span></a></li>`).join('')}</ol>
   ${E.note('Koleksiyon: mevcut “Best Seller” etiketi. Gerçek satış verisiyle doğrulanmalıdır.')}</div></section>`};
 })();

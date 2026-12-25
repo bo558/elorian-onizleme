@@ -75,7 +75,8 @@ E.addBiz=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);const w
 E.subBiz=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()-1);const w=x.getDay();if(w!==0&&w!==6)n--}return x};
 E.fd=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
 E.fdy=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-E.eta=p=>{const pr=p.prod||[10,15];const a=E.addBiz(new Date(),pr[0]+5),b=E.addBiz(new Date(),pr[1]+7);return{prod:pr,generic:!p.prod,from:a,to:b}};
+E.sure=r=>r[0]+'–'+r[1]+' iş günü';
+E.eta=p=>{const pr=E.HAZIRLIK_ISTISNA[p.id]||E.HAZIRLIK,k=E.KARGO_TR;return{prod:pr,from:E.addBiz(new Date(),pr[0]+k[0]),to:E.addBiz(new Date(),pr[1]+k[1])}};
 /* ---- liste mantığı ---- */
 E.listing=key=>{let items=E.cat.slice(),title='Tüm koleksiyon',desc='Elorian’ın tüm tasarımları.',col=null,pills=null,crumbs=[];
  const tg=E.TYPEGROUPS[key];

@@ -7,6 +7,12 @@
    Örnek: {baslik:'Sevgililer Günü', href:'#liste-sevgililer-gunu', gorunur:true} */
 E.SEZON={baslik:'Yılbaşı',href:'#liste-yilbasi',gorunur:true,gorseller:['yb-dotted','yb-matilda','yb-fiorenne']};
 
+/* Süreler (iş günü). HAZIRLIK standarttır; sipariş üzerine üretilen ürünler marka bildirince
+   HAZIRLIK_ISTISNA içine {'ürün-id':[en az,en çok]} olarak eklenir. KARGO_TR ayrı bir süredir. */
+E.HAZIRLIK=[1,3];
+E.HAZIRLIK_ISTISNA={};
+E.KARGO_TR=[5,7];
+
 /* 2) Beden gösterimi: yalnızca ekrandaki etiket değişir. Varyant kimliği, stok ve sepet mantığı S/M/L/XL ile devam eder.
    Bu etiket sütyen ölçüsüyle ilişkisi olmayan ürünlerde (külot, aksesuar, tek beden) kullanılmaz: bkz. E.szl. */
 E.SIZELABEL={S:'S/75B',M:'M/80B',L:'L/85B',XL:'XL/90B'};
@@ -19,17 +25,26 @@ E.KAMPANYALAR=[
  {ust:'New Year',baslik:'%30 İndirim',gorsel:{f:'yb-kurabiye'},alt:'Kırmızı ve beyaz yılbaşı stili',href:'#liste-yilbasi',baglanti:'Tümünü Gör'}];
 E.KAMPANYA_NOT='Kampanya kapsamı ve koşulları marka onayıyla netleşecek. Bu önizlemede indirim uygulanmaz.';
 
-/* 4) Koleksiyon kartları (ana sayfa kaydırmalı alan). Görseller ilgili koleksiyondaki mankenli çekimlerdir. */
+/* 4) Koleksiyon kartları ve koleksiyon görselleri: tek seri (aynı stüdyo, aynı manken görünümü, aynı ışık).
+   Uyumlu çekimi olmayan koleksiyonlar (urun:true) mankensiz ürün görseliyle, serinin sonunda durur. */
 E.KOLEKSIYON_KARTLARI=[
- {k:'maison-desir',gorsel:{p:['after-midnight-sutyen',0,1]}},
- {k:'lumiere-luxe',gorsel:{p:['darelia-bodysuit',0,1]}},
- {k:'moroccan-muse',gorsel:{p:['obsidian-jartiyer',0,1]}},
- {k:'floral-whispers',gorsel:{p:['mia-sutyen',0,1]}},
- {k:'satin-serenity',gorsel:{p:['minuit-elbise',0,0]}},
- {k:'petite-poison',gorsel:{p:['darling-kiss-sutyen',0,1]}},
- {k:'prive',gorsel:{p:['mademoiselle-bodysuit',0,1]}},
+ {k:'maison-desir',gorsel:{p:['belladonna-babydoll',0,3]}},
+ {k:'lumiere-luxe',gorsel:{p:['novara-babydoll',1,7]}},
+ {k:'satin-serenity',gorsel:{p:['marvelle-sutyen',0,1]}},
+ {k:'prive',gorsel:{p:['fleurette-bralet',1,1]}},
  {k:'save-the-date',gorsel:{p:['aveline-babydoll',0,1]}},
- {k:'gelin',ad:'Gelin Seçkisi',href:'#liste-gelin',gorsel:{p:['sheer-petal-elbise',0,1]}}];
+ {k:'floral-whispers',gorsel:{p:['mia-sutyen',0,1]}},
+ {k:'gelin',ad:'Gelin Seçkisi',href:'#liste-gelin',gorsel:{p:['lyria-rouge-bodysuit',1,2]}},
+ {k:'moroccan-muse',urun:true,gorsel:{p:['obsidian-jartiyer',0,0]}},
+ {k:'petite-poison',urun:true,gorsel:{p:['darling-kiss-sutyen',0,0]}}];
+
+/* 4b) Kategori sayfalarının başlık görseli. */
+E.LISTE_GORSEL={
+ 'yeni':{p:['dear-sinner-bodysuit',0,2]},
+ 'ic-giyim':{p:['selvya-bralet',2,3]},
+ 'ev-giyim':{p:['saphira-babydoll',0,1]},
+ 'gelin':{p:['fiorenne-bodysuit',0,1]},
+ 'cok-satanlar':{p:['marvelle-sutyen',0,2]}};
 
 /* 5) Statik bannerlar (Alternatif A: Koleksiyonlar'ın altında yan yana iki görsel). */
 E.BANNERLAR=[

@@ -792,3 +792,12 @@ footer.site .fz-by{display:inline-flex;align-items:center;gap:8px;color:var(--mu
 @media(max-width:760px){.eg .egc figcaption a{padding:11px 0}}
 .eg .egc figcaption{text-align:left}
 .bnr-l{grid-template-columns:repeat(2,minmax(0,1fr))}.bnr-l span{white-space:normal;overflow:visible}
+
+/* rev23: mankenli başlık görselleri ve koleksiyon serisi */
+.lci{width:152px;aspect-ratio:4/5;object-position:50% 25%}
+.kol-t li.kol-u img{object-fit:contain;background:#fff;border:1px solid var(--line)}
+@media(max-width:760px){.bar .cnt-t{display:none}}
+
+.lhead:has(.lci){align-items:center}
+.lci{width:208px}
+img.lci[src*="gelin"],.lhead img.lci[alt^="Gelin"]{object-position:50% 80%}

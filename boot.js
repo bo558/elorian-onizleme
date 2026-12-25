@@ -97,8 +97,8 @@ document.addEventListener('change',e=>{const t=e.target;
  else if('sort' in t.dataset){E.sort=t.value;E.render(true)}
  else if('tote' in t.dataset)E.toteToggle(t.checked)});
 const bridal=v=>{const el=$('#wres');if(!el)return;if(!v){el.textContent='Tarihi seçin; son sipariş gününü gösterelim.';return}
- const p=E.pdp&&E.route.name==='urun'?E.byId[E.pdp.id]:null;const prod=(p&&p.prod)?p.prod[1]:15;const d=new Date(v+'T12:00:00');const last=E.subBiz(d,prod+7+5);
- el.innerHTML=last<new Date()?'Bu tarih için standart süre yetmiyor. Lütfen <a class="lnk" href="#sayfa-iletisim">bize yazın</a>; hızlandırma seçeneklerini birlikte değerlendirelim.':`<b>Son sipariş günü: ${E.fdy(last)}</b><span class="fine">${prod} iş günü üretim, 7 iş günü kargo ve 5 iş günü güvenlik payı hesaplandı.</span>`};
+ const p=E.pdp&&E.route.name==='urun'?E.byId[E.pdp.id]:null;const prod=(p?E.eta(p).prod:E.HAZIRLIK)[1];const d=new Date(v+'T12:00:00');const last=E.subBiz(d,prod+7+5);
+ el.innerHTML=last<new Date()?'Bu tarih için standart süre yetmiyor. Lütfen <a class="lnk" href="#sayfa-iletisim">bize yazın</a>; hızlandırma seçeneklerini birlikte değerlendirelim.':`<b>Tahmini son sipariş günü: ${E.fdy(last)}</b><span class="fine">${prod} iş günü hazırlık, 7 iş günü kargo ve 5 iş günü güvenlik payı hesaplandı.</span>`};
 const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='sq'){E.q=t.value;E.searchRes(t.value);return}
@@ -120,6 +120,7 @@ window.addEventListener('hashchange',()=>{const r=parse();if(!r)return;if(r.key!
 /* ---- başlat ---- */
 (async()=>{
  try{await E.load()}catch(err){$('#icerik').innerHTML='<div class="wrap page"><h1>Katalog yüklenemedi</h1><p>catalog.json dosyası okunamadı.</p></div>';return}
+ if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
  setupShell();E.route=parse()||{name:'home',key:'home'};E.render();
  window.addEventListener('resize',()=>{stickyCheck()});
 })();

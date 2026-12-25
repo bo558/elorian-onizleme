@@ -11,15 +11,6 @@ const FILM={'marvelle-sutyen':'film-marvelle'};
 
 const img=(f,alt,cls='')=>`<img class="${cls}" src="${M+f}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const film=(f,label)=>`<div class="film"><video muted loop playsinline preload="none" poster="${M+f}.jpg" data-src="${M+f}.mp4" aria-label="${esc(label)}"></video><button type="button" class="film-b" data-film aria-label="Videoyu oynat"></button></div>`;
-const elif=()=>`<section class="elf" aria-labelledby="elfh"><div class="wrap elf-g">
- <div class="elf-p phf tall" role="img" aria-label="Elif Hanım’ın portresi için ayrılan alan"><b>Elif Hanım’ın portresi</b><small>Fotoğraf yakında</small></div>
- <div class="elf-t"><h2 id="elfh">Elif’in Elorian’ı</h2>
-  <blockquote><p>“Parçaların çoğunu ben tasarlıyorum, terzim küçük partiler hâlinde üretiyor.”</p><cite>Elif, kurucu ve tasarımcı</cite></blockquote>
-  <p><a class="btn" href="#sayfa-hikayemiz">Elif’in hikâyesi</a></p></div>
- <figure class="elf-s">${img('atolye-dikis','Siyah dantel parça dikiş makinesinin altında')}</figure>
- <ul class="elf-d">${[['detay-dantel','El üzerinde işlemeli tül dantel','Dantel'],['detay-kopca','Kopça sırası yakın çekim','Kopça'],['detay-tas','Tül üzerinde taş işleme','Taş işleme']].map(d=>`<li>${img(d[0],d[1])}</li>`).join('')}</ul>
-</div></section>`;
-
 const gelin=()=>`<section class="gln" aria-labelledby="glnh"><div class="wrap gln-g">
  <figure class="gln-a">${img('gelin-beyaz','Kabarık kollu beyaz pelerin ve beyaz takım')}</figure>
  <div class="gln-v">${film('film-gelin','Bahçede pembe güllerle beyaz gelin takımı')}</div>
@@ -40,7 +31,7 @@ const oldHome=E.home;
 E.home=()=>{const h=oldHome();
  const iNew=h.indexOf('<section class="sec w nws"'),iIdx=h.indexOf('<section class="sec idx"'),iBest=h.indexOf('<section class="sec w">',iIdx);
  if(iNew<0||iIdx<0||iBest<0)return h;
- return h.slice(0,iNew)+E.kampanya('ana')+h.slice(iNew,iIdx)+elif()+gelin()+h.slice(iIdx,iBest)+girls()+h.slice(iBest)};
+ return h.slice(0,iNew)+E.kampanya('ana')+h.slice(iNew,iIdx)+gelin()+h.slice(iIdx,iBest)+girls()+h.slice(iBest)};
 
 /* ürün sayfası: varsa çekim kareleri */
 const oldStory=E.pdpStory;
@@ -55,16 +46,16 @@ const hikaye=()=>`<div class="hk">
  <div class="wrap hk-a"><div class="phf tall" role="img" aria-label="Elif Hanım’ın portresi için ayrılan alan"><b>Elif Hanım’ın portresi</b><small>Fotoğraf yakında</small></div>
   <div class="hk-t"><p class="big">“Bedenim değişmişti, iç giyim dünyası ise yerinde sayıyordu. Elorian fikri o dönemde doğdu.”</p><p>Gördüklerim bana ya eski moda ya da incitici geliyordu. Ben de aradığımı kendim tasarlamaya başladım.</p><p>Kıyafetlere çocukluğumdan beri tutkunum. Beni heyecanlandıran, dergilerde gördüklerim değil, boş bir sayfada hayal ettiklerimdi. Klasik anlamda çizim bilmesem de ellerim kalıbı da kumaşı da hep anladı.</p></div></div>
  <div class="wrap hk-b"><figure>${img('atolye-dikis','Siyah dantel parça dikiş makinesinin altında')}</figure>
-  <div class="hk-t"><h2>Nasıl üretiyoruz</h2><p>Parçaların çoğunu ben tasarlıyorum, terzim küçük partiler hâlinde üretiyor. Seri üretim yapmıyoruz; her parça özenle hazırlanıyor. Baştan beri böyleydi, böyle de kalacak.</p><a class="lnk" href="#sayfa-atolye">Atölye ve üretim</a></div></div>
+  <div class="hk-t"><h2>Tasarım anlayışı</h2><p>Parçaların çoğunu ben tasarlıyorum. Dantel, tül ve satenle çalışırken aradığım şey sade: bedende zarif duran, giyenin kendine ait hissedeceği bir parça.</p><a class="lnk" href="#sayfa-atolye">Atölye</a></div></div>
  <div class="hk-v"><div class="wrap"><div class="phf wide" role="img" aria-label="Elif Hanım’ın anlatım videosu için ayrılan alan"><b>Elif Hanım’ın videosu</b><small>Kısa video yakında</small></div></div></div>
- <div class="wrap hk-c"><div class="hk-t"><h2>Adı ve lalesi</h2><p>“Elorian” adı, çocukluk arkadaşlarımın bana taktığı Elori lakabı ile elegance (zarafet) sözcüğünün son hecesinden geliyor. Bana hem kişisel hem yumuşak, biraz da cesur geldi; tıpkı yaptığımız parçalar gibi.</p><p>Logodaki lalenin de bir hikâyesi var: yıllardır aklımdan çıkmayan Fringe dizisine küçük bir selam. Dizinin finalinde bir baba, oğluna bir lale çizimi verir. O sahnenin Elorian’da da izi olsun istedim.</p></div><figure>${img('marka-canta','Elorian lale logolu bez çanta')}</figure></div>
- <div class="wrap hk-c rev"><div class="hk-t"><h2>İstanbul ve Paris</h2><p>Koleksiyonlar İstanbul’da şekilleniyor; eller burada çalışıyor. Paris’teki Rue Charlot ise fikirlerin nefes aldığı yer. Bugün Elorian; Fas, Slovakya, Türkiye, Azerbaycan, Birleşik Krallık ve Katar’daki kadınlara ulaşıyor.</p><p>Benim için Elorian iç giyimden fazlası: yumuşaklığın güce dönüştüğü yer.</p><p class="sig">Sevgiyle, Elif</p>${E.draft('Canlı sitedeki Hakkımızda yazısının çevirisi · Elif Hanım onayı gerekir')}</div><figure>${img('detay-dantel','El üzerinde işlemeli tül dantel')}</figure></div>
+ <div class="wrap hk-c"><div class="hk-t"><h2>Adı ve lalesi</h2><p>“Elorian” adı, çocukluk arkadaşlarımın bana taktığı Elori lakabı ile elegance (zarafet) sözcüğünün son hecesinden geliyor. Bana hem kişisel hem yumuşak, biraz da cesur geldi.</p><p>Logodaki lalenin de bir hikâyesi var: yıllardır aklımdan çıkmayan Fringe dizisine küçük bir selam. Dizinin finalinde bir baba, oğluna bir lale çizimi verir. O sahnenin Elorian’da da izi olsun istedim.</p></div><figure>${img('marka-canta','Elorian lale logolu bez çanta')}</figure></div>
+ <div class="wrap hk-c rev"><div class="hk-t"><h2>İstanbul ve Paris</h2><p>Koleksiyonlar İstanbul’da şekilleniyor. Paris’teki Rue Charlot da ilham duraklarımızdan biri. Bugün Elorian; Fas, Slovakya, Türkiye, Azerbaycan, Birleşik Krallık ve Katar’daki kadınlara ulaşıyor.</p><p class="sig">Sevgiyle, Elif</p>${E.draft('Canlı sitedeki Hakkımızda yazısının çevirisi · Elif Hanım onayı gerekir')}</div><figure>${img('detay-dantel','El üzerinde işlemeli tül dantel')}</figure></div>
 </div>`;
 
 const atolye=()=>`<div class="hk">
- <header class="wrap hk-h"><h1>Atölye ve üretim</h1><p>“Parçaların çoğunu ben tasarlıyorum, terzim küçük partiler hâlinde dikiyor.”</p></header>
+ <header class="wrap hk-h"><h1>Atölye</h1><p>Dantelin, tülün ve satenin ayrıntılarına yakından bakış.</p></header>
  <div class="wrap hk-b"><figure>${img('atolye-dikis','Siyah dantel parça dikiş makinesinin altında')}</figure>
-  <dl class="spec lg"><div><dt>Üretim yeri</dt><dd>Türkiye’de, seçilmiş kumaşlar ve el işçiliğiyle.</dd></div><div><dt>Hazırlanma</dt><dd>Genel hazırlık süresi 10–15 iş günü; ürün sayfasında ürüne özel süre yazar.</dd></div><div><dt>Koleksiyonlar</dt><dd>Sınırlı sayıda üretilir.</dd></div><div><dt>Şehirler</dt><dd>Koleksiyonlar İstanbul’da hazırlanıyor. Paris ve Marakeş’te showroom’umuz var.</dd></div></dl></div>
+  <dl class="spec lg"><div><dt>Üretim yeri</dt><dd>Türkiye</dd></div><div><dt>Hazırlık</dt><dd>Standart hazırlık süresi ${E.sure(E.HAZIRLIK)}.</dd></div><div><dt>Şehirler</dt><dd>Koleksiyonlar İstanbul’da hazırlanıyor. Paris ve Marakeş’te showroom’umuz var.</dd></div></dl></div>
  <div class="wrap"><ul class="elf-d lg">${[['detay-dantel','El üzerinde işlemeli tül dantel','Dantel'],['detay-kopca','Kopça sırası yakın çekim','Kopça'],['detay-tas','Tül üzerinde taş işleme','Taş işleme']].map(d=>`<li>${img(d[0],d[1])}</li>`).join('')}</ul>
   <div class="phrow"><div class="phf" role="img" aria-label="Atölye görselleri için ayrılan alan"><b>Kumaş masası, eskizler ve atölye</b><small>Fotoğraflar yakında</small></div></div>${E.draft('Bilgiler canlı sitedeki Hakkımızda, SSS ve teslimat sayfalarından alındı · marka onayı gerekir')}</div>
 </div>`;
