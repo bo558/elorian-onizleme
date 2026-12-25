@@ -55,7 +55,7 @@ const hikaye=()=>`<div class="hk">
 const atolye=()=>`<div class="hk">
  <header class="wrap hk-h"><h1>Atölye</h1><p>Dantelin, tülün ve satenin ayrıntılarına yakından bakış.</p></header>
  <div class="wrap hk-b"><figure>${img('atolye-dikis','Siyah dantel parça dikiş makinesinin altında')}</figure>
-  <dl class="spec lg"><div><dt>Üretim yeri</dt><dd>Türkiye</dd></div><div><dt>Hazırlık</dt><dd>Standart hazırlık süresi ${E.sure(E.HAZIRLIK)}.</dd></div><div><dt>Şehirler</dt><dd>Koleksiyonlar İstanbul’da hazırlanıyor. Paris ve Marakeş’te showroom’umuz var.</dd></div></dl></div>
+  <dl class="spec lg"><div><dt>Üretim yeri</dt><dd>Türkiye</dd></div><div><dt>Teslimat</dt><dd>${E.sure(E.HAZIRLIK)}.</dd></div><div><dt>Şehirler</dt><dd>Koleksiyonlar İstanbul’da hazırlanıyor. Paris ve Marakeş’te showroom’umuz var.</dd></div></dl></div>
  <div class="wrap"><ul class="elf-d lg">${[['detay-dantel','El üzerinde işlemeli tül dantel','Dantel'],['detay-kopca','Kopça sırası yakın çekim','Kopça'],['detay-tas','Tül üzerinde taş işleme','Taş işleme']].map(d=>`<li>${img(d[0],d[1])}</li>`).join('')}</ul>
   <div class="phrow"><div class="phf" role="img" aria-label="Atölye görselleri için ayrılan alan"><b>Kumaş masası, eskizler ve atölye</b><small>Fotoğraflar yakında</small></div></div>${E.draft('Bilgiler canlı sitedeki Hakkımızda, SSS ve teslimat sayfalarından alındı · marka onayı gerekir')}</div>
 </div>`;

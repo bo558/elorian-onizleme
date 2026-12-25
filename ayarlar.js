@@ -7,11 +7,9 @@
    Örnek: {baslik:'Sevgililer Günü', href:'#liste-sevgililer-gunu', gorunur:true} */
 E.SEZON={baslik:'Yılbaşı',href:'#liste-yilbasi',gorunur:true,gorseller:['yb-dotted','yb-matilda','yb-fiorenne']};
 
-/* Süreler (iş günü). HAZIRLIK standarttır; sipariş üzerine üretilen ürünler marka bildirince
-   HAZIRLIK_ISTISNA içine {'ürün-id':[en az,en çok]} olarak eklenir. KARGO_TR ayrı bir süredir. */
+/* Teslimat süresi (gün). Müşteri talebi (25.12.2026): tüm ürünlerde 1–3 gün. */
 E.HAZIRLIK=[1,3];
 E.HAZIRLIK_ISTISNA={};
-E.KARGO_TR=[5,7];
 
 /* 2) Beden gösterimi: yalnızca ekrandaki etiket değişir. Varyant kimliği, stok ve sepet mantığı S/M/L/XL ile devam eder.
    Bu etiket sütyen ölçüsüyle ilişkisi olmayan ürünlerde (külot, aksesuar, tek beden) kullanılmaz: bkz. E.szl. */
@@ -35,8 +33,7 @@ E.KOLEKSIYON_KARTLARI=[
  {k:'save-the-date',gorsel:{p:['aveline-babydoll',0,1]}},
  {k:'floral-whispers',gorsel:{p:['mia-sutyen',0,1]}},
  {k:'gelin',ad:'Gelin Seçkisi',href:'#liste-gelin',gorsel:{p:['lyria-rouge-bodysuit',1,2]}},
- {k:'moroccan-muse',urun:true,gorsel:{p:['obsidian-jartiyer',0,0]}},
- {k:'petite-poison',urun:true,gorsel:{p:['darling-kiss-sutyen',0,0]}}];
+ {k:'petite-poison',gorsel:{p:['bratty-kiss-babydoll',2,4]}}];
 
 /* 4b) Kategori sayfalarının başlık görseli. */
 E.LISTE_GORSEL={

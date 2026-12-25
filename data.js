@@ -18,6 +18,7 @@ E.COLS=[
  {k:'petite-poison',n:'Petite Poison',l:'Babydoll ve renkli dantel takımlar.'},
  {k:'prive',n:'Privé',l:'Seçili tasarımlardan oluşan koleksiyon.'},
  {k:'save-the-date',n:'Save The Date',l:'Çapraz askılı saten takımlar.'}];
+E.COLG=E.COLS.filter(c=>c.k!=='moroccan-muse'); /* menü, liste ve aramada gösterilenler */
 E.TYPEGROUPS={takimlar:{n:'Takımlar',types:['sutyen','bustiyer','jartiyer','bralet','cupless','korse']},bodysuit:{n:'Bodysuit',types:['bodysuit']},'babydoll-elbise':{n:'Ev Giyim',types:['babydoll','elbise','sabahlik','evgiyimi']},aksesuar:{n:'Aksesuar',types:['aksesuar']}};
 E.TYPENAME={sutyen:'Sütyen takımları',bustiyer:'Büstiyer takımları',jartiyer:'Jartiyer takımları',bralet:'Bralet takımları',cupless:'Cupless takımlar',korse:'Korse takımları',bodysuit:'Bodysuit',babydoll:'Babydoll',elbise:'Elbise & gecelik',sabahlik:'Sabahlık',evgiyimi:'Pijama',aksesuar:'Aksesuar'};
 E.SIZE={S:[86,90,66,70,90,94],M:[90,94,70,74,94,98],L:[94,100,74,80,98,104],XL:[100,106,80,86,104,110]};
@@ -75,8 +76,8 @@ E.addBiz=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);const w
 E.subBiz=(d,n)=>{const x=new Date(d);while(n>0){x.setDate(x.getDate()-1);const w=x.getDay();if(w!==0&&w!==6)n--}return x};
 E.fd=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
 E.fdy=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-E.sure=r=>r[0]+'–'+r[1]+' iş günü';
-E.eta=p=>{const pr=E.HAZIRLIK_ISTISNA[p.id]||E.HAZIRLIK,k=E.KARGO_TR;return{prod:pr,from:E.addBiz(new Date(),pr[0]+k[0]),to:E.addBiz(new Date(),pr[1]+k[1])}};
+E.sure=r=>r[0]+'–'+r[1]+' gün';
+E.eta=p=>{const pr=E.HAZIRLIK_ISTISNA[p.id]||E.HAZIRLIK;return{prod:pr,from:E.addBiz(new Date(),pr[0]),to:E.addBiz(new Date(),pr[1])}};
 /* ---- liste mantığı ---- */
 E.listing=key=>{let items=E.cat.slice(),title='Tüm koleksiyon',desc='Elorian’ın tüm tasarımları.',col=null,pills=null,crumbs=[];
  const tg=E.TYPEGROUPS[key];
@@ -105,6 +106,6 @@ E.search=q=>{const t=nz(q).trim();if(!t)return{p:[],c:[],g:[]};const words=t.spl
  const hay=p=>nz([p.n,p.tl,p.ty,E.TYPENAME[p.ty],p.c.map(c=>c.n).join(' '),p.col.map(k=>(E.COLS.find(c=>c.k===k)||{}).n).join(' '),p.br?'gelin bridal dugun':'',p.feats.join(' '),p.fabs.join(' '),p.tpl==='set'?'takim set':''].join(' '));
  const sc=p=>{const h=hay(p),n=nz(p.n);let s=0;for(const w of words){if(!h.includes(w))return 0;s+=n.startsWith(w)?5:n.includes(w)?3:1}return s};
  const prods=E.cat.map(p=>[p,sc(p)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||avail(b[0])-avail(a[0])).map(x=>x[0]);
- const cols=E.COLS.filter(c=>words.every(w=>nz(c.n+' '+c.l).includes(w)));
+ const cols=E.COLG.filter(c=>words.every(w=>nz(c.n+' '+c.l).includes(w)));
  const pages=E.PAGES.filter(g=>words.every(w=>nz(g.t+' '+g.k).includes(w)));
  return{p:prods,c:cols,g:pages}};

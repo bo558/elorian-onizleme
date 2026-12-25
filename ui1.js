@@ -47,7 +47,7 @@ E.header=()=>{
  const pv=(h,img,t)=>`<a href="${h}" data-pv="${img}">${t}</a>`;
  const mTak=`<div class="mega"><div class="wrap mg"><ul>${tk.map(t=>`<li>${pv('#liste-'+t,colImg('bra-sets'),`${E.TYPENAME[t]}<small>${cnt(p=>p.ty===t)}</small>`)}</li>`).join('')}<li>${pv('#liste-takimlar',colImg('bra-sets'),'<b>Tüm takımlar</b>')}</li></ul><div class="mpv"><img src="${colImg('bra-sets')}" alt="" loading="lazy"></div></div></div>`;
  const mGece=`<div class="mega"><div class="wrap mg"><ul><li>${pv('#liste-babydoll',colImg('dress'),`Babydoll<small>${cnt(p=>p.ty==='babydoll')}</small>`)}</li><li>${pv('#liste-elbise',colImg('dress'),`Elbise ve gecelik<small>${cnt(p=>p.ty==='elbise')}</small>`)}</li><li>${pv('#liste-sabahlik',colImg('dress'),`Sabahlık<small>${cnt(p=>p.ty==='sabahlik')}</small>`)}</li><li>${pv('#liste-evgiyimi',colImg('dress'),`Pijama<small>${cnt(p=>p.ty==='evgiyimi')}</small>`)}</li><li>${pv('#liste-aksesuar',colImg('accessories'),`Aksesuar<small>${cnt(p=>p.ty==='aksesuar')}</small>`)}</li></ul><div class="mpv"><img src="${colImg('dress')}" alt="" loading="lazy"></div></div></div>`;
- const mKol=`<div class="mega"><div class="wrap mg"><ul class="two">${E.COLS.map(c=>`<li>${pv('#liste-'+c.k,colImg(c.k),c.n)}</li>`).join('')}</ul><div class="mpv"><img src="${colImg('maison-desir')}" alt="" loading="lazy"></div></div></div>`;
+ const mKol=`<div class="mega"><div class="wrap mg"><ul class="two">${E.COLG.map(c=>`<li>${pv('#liste-'+c.k,colImg(c.k),c.n)}</li>`).join('')}</ul><div class="mpv"><img src="${colImg('maison-desir')}" alt="" loading="lazy"></div></div></div>`;
  const dd=(t,m)=>`<div class="nav-i"><button type="button" aria-haspopup="true" aria-expanded="false">${t}</button>${m}</div>`;
  return`<div class="hbar"><button class="ib burger" data-act="openMenu" aria-label="Menüyü aç">${I.menu}</button>
  <a class="logo" href="#home" aria-label="Elorian Couture Lingerie ana sayfa"><img src="m/logo.png" alt="Elorian Couture Lingerie"></a>
@@ -61,7 +61,7 @@ E.menuDrawer=()=>{const acc=(t,items)=>`<div class="acc"><button type="button" d
  ${acc('Takımlar',E.TYPEGROUPS.takimlar.types.map(t=>lk('#liste-'+t,E.TYPENAME[t],cnt(p=>p.ty===t))).join('')+lk('#liste-takimlar','Tüm takımlar'))}
  <div class="acc"><a href="#liste-bodysuit" data-act="closeAll">Bodysuit</a></div>
  ${acc('Gece ve ev',['babydoll','elbise','sabahlik','evgiyimi','aksesuar'].map(t=>lk('#liste-'+t,E.TYPENAME[t],cnt(p=>p.ty===t))).join(''))}
- ${acc('Koleksiyonlar',E.COLS.map(c=>lk('#liste-'+c.k,c.n)).join(''))}
+ ${acc('Koleksiyonlar',E.COLG.map(c=>lk('#liste-'+c.k,c.n)).join(''))}
  <div class="acc"><a href="#sayfa-hediye-rehberi" data-act="closeAll">Hediye rehberi</a></div>
  <div class="mm2"><a href="#sayfa-hikayemiz" data-act="closeAll">Hikâyemiz</a><a href="#sayfa-atolye" data-act="closeAll">Atölye</a><a href="#favoriler" data-act="closeAll">Favoriler</a><a href="#hesap" data-act="closeAll">Hesabım</a></div></div>`};
 E.footer=()=>{const L=(h,t,x='')=>'<li><a href="'+h+'"'+x+'>'+t+'</a></li>';
@@ -96,7 +96,7 @@ E.home=()=>{
  <section class="sec w nws"><div class="wrap nwrap"><div class="sh"><h2>Yeni gelenler</h2><a class="lnk" href="#liste-yeni">Tümü</a></div>
   <div class="newgrid">${nw.map((p,i)=>E.card(p,{big:i===0,eager:i<2})).join('')}</div></div></section>
 
- <section class="sec idx"><div class="wrap"><h2>Koleksiyonlar</h2><div class="ix"><ul class="ixl">${E.COLS.map(c=>`<li><a href="#liste-${c.k}" data-pv="${colImg(c.k)}"><span class="ixn">${c.n}</span><span class="ixd">${esc(c.l)}</span><img class="ixt" src="${colImg(c.k)}" alt="" loading="lazy"></a></li>`).join('')}</ul><div class="ixp" aria-hidden="true"><img id="ixImg" src="${colImg(E.COLS[0].k)}" alt=""></div></div>
+ <section class="sec idx"><div class="wrap"><h2>Koleksiyonlar</h2><div class="ix"><ul class="ixl">${E.COLG.map(c=>`<li><a href="#liste-${c.k}" data-pv="${colImg(c.k)}"><span class="ixn">${c.n}</span><span class="ixd">${esc(c.l)}</span><img class="ixt" src="${colImg(c.k)}" alt="" loading="lazy"></a></li>`).join('')}</ul><div class="ixp" aria-hidden="true"><img id="ixImg" src="${colImg(E.COLG[0].k)}" alt=""></div></div>
   ${E.note('Koleksiyon görselleri 600 px kaynaktan geliyor; büyük ekranda yeni çekim gerekir.')}</div></section>
 
  <section class="sec w"><div class="wrap"><div class="sh"><h2>Çok satanlar</h2><a class="lnk" href="#liste-cok-satanlar">Tümü</a></div>

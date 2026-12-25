@@ -50,7 +50,7 @@ E.header=()=>{
  const colImg=E.colImg;
  const pv=(h,img,t)=>`<a href="${h}" data-pv="${img}">${t}</a>`;
  const mIc=`<div class="mega"><div class="wrap mg"><ul>${E.IC.map(x=>`<li>${pvA('#liste-'+x.k,{p:x.pv},x.n)}</li>`).join('')}<li>${pvA('#liste-ic-giyim',{p:E.IC[0].pv},'<b>Tüm İç Giyim</b>')}</li></ul><div class="mpv"><img src="${src({p:E.IC[0].pv})}" alt="" loading="lazy"></div></div></div>`;
- const mKol=`<div class="mega"><div class="wrap mg"><ul class="two">${E.COLS.map(c=>`<li>${pv('#liste-'+c.k,colImg(c.k),c.n)}</li>`).join('')}</ul><div class="mpv"><img src="${colImg('maison-desir')}" alt="" loading="lazy"></div></div></div>`;
+ const mKol=`<div class="mega"><div class="wrap mg"><ul class="two">${E.COLG.map(c=>`<li>${pv('#liste-'+c.k,colImg(c.k),c.n)}</li>`).join('')}</ul><div class="mpv"><img src="${colImg('maison-desir')}" alt="" loading="lazy"></div></div></div>`;
  const dd=(t,m)=>`<div class="nav-i"><button type="button" aria-haspopup="true" aria-expanded="false">${t}</button>${m}</div>`;
  const ln=(h,t)=>`<div class="nav-i"><a href="${h}" data-nav="${h.slice(1)}">${t}</a></div>`;
  const S=E.SEZON;
@@ -65,7 +65,7 @@ E.menuDrawer=()=>{const acc=(t,items)=>`<div class="acc"><button type="button" d
  ${S.gorunur?one(S.href,esc(S.baslik)):''}${one('#liste-yeni','Yeni Gelenler')}${one('#liste-cok-satanlar','Çok Satanlar')}
  ${acc('İç Giyim',E.IC.map(x=>lk('#liste-'+x.k,x.n)).join('')+lk('#liste-ic-giyim','Tüm İç Giyim'))}
  ${one('#liste-ev-giyim','Ev Giyim')}${one('#liste-gelin','Gelin Seçkisi')}
- ${acc('Koleksiyonlar',E.COLS.map(c=>lk('#liste-'+c.k,c.n)).join(''))}
+ ${acc('Koleksiyonlar',E.COLG.map(c=>lk('#liste-'+c.k,c.n)).join(''))}
  ${one('#sayfa-hediye-rehberi','Hediye Rehberi')}
  <div class="mm2"><a href="#sayfa-hikayemiz" data-act="closeAll">Hikâyemiz</a><a href="#sayfa-atolye" data-act="closeAll">Atölye</a><a href="#favoriler" data-act="closeAll">Favoriler</a><a href="#hesap" data-act="closeAll">Hesabım</a></div></div>`};
 
